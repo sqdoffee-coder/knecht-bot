@@ -1,0 +1,48 @@
+apiVersion: v1
+kind: Namespace
+metadata: {name: bahn-bot}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: bahn-bot-data, namespace: bahn-bot}
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: local-path
+  resources: {requests: {storage: 256Mi}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: bahn-bot, namespace: bahn-bot}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}  # SQLite и long polling не терпят двух копий
+  selector: {matchLabels: {app: bahn-bot}}
+  template:
+    metadata: {labels: {app: bahn-bot}}
+    spec:
+      securityContext: {fsGroup: 10001, runAsNonRoot: true, runAsUser: 10001}
+      containers:
+        - name: bot
+          image: docker.io/library/pendler:latest
+          imagePullPolicy: Never
+          envFrom: [{secretRef: {name: bahn-bot-secrets}}]
+          env:
+            - {name: PROMETHEUS_URL, value: "http://prometheus-server.monitoring:9090"}
+          ports: [{containerPort: 8080}]
+          volumeMounts: [{name: data, mountPath: /data}]
+          resources: {requests: {memory: 128Mi, cpu: 20m}, limits: {memory: 256Mi}}
+          livenessProbe:
+            httpGet: {path: /healthz, port: 8080}
+            initialDelaySeconds: 20
+            periodSeconds: 30
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: bahn-bot-data}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: bahn-bot, namespace: bahn-bot}
+spec:
+  type: LoadBalancer
+  selector: {app: bahn-bot}
+  ports: [{port: 8097, targetPort: 8080}]

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Knecht</title>
+  <link rel="stylesheet" href="static/app.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <!-- Ошибки API показываем строкой на экране, никаких alert() -->
+  <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+  <!-- 6.1 Главный экран -->
+  <section id="screen-main" class="screen">
+    <header class="screen-header">
+      <h1 id="main-title">Загрузка…</h1>
+      <button id="btn-settings" class="icon-button" aria-label="Настройки">⚙</button>
+    </header>
+    <div class="context-toggle" id="context-toggle">
+      <button data-context="office" class="toggle-btn">В офис</button>
+      <button data-context="walk" class="toggle-btn">Прогулка</button>
+    </div>
+    <div id="weather" class="weather">
+      <!-- погода в двух точках рендерит app.js -->
+    </div>
+    <div id="outfit" class="outfit"></div>
+    <div id="termine" class="outfit hidden"></div>
+    <div id="routes" class="outfit hidden"></div>
+    <nav class="main-nav">
+      <button id="btn-week" class="big-button secondary">📅 Моя неделя</button>
+    </nav>
+  </section>
+
+  <!-- 6.2 Неделя -->
+  <section id="screen-week" class="screen hidden">
+    <header class="screen-header">
+      <button class="back-button" aria-label="Назад">←</button>
+      <h1>Моя неделя</h1>
+      <span id="week-summary-time" class="header-note"></span>
+    </header>
+    <div id="week-days" class="week-days"><!-- дни Пн–Вс рендерит app.js --></div>
+    <button id="btn-copy-previous" class="big-button secondary">Скопировать прошлую неделю</button>
+  </section>
+
+  <!-- 6.4 Настройки -->
+  <section id="screen-settings" class="screen hidden">
+    <header class="screen-header">
+      <button class="back-button" aria-label="Назад">←</button>
+      <h1>Настройки</h1>
+    </header>
+    <form id="settings-form" class="settings-form">
+      <label>Время сводки
+        <input type="time" id="set-summary-time" name="summary_time">
+      </label>
+      <label>В воскресенье спросить про неделю в
+        <input type="time" id="set-sunday-time" name="sunday_ask_time">
+      </label>
+      <label>Вечерняя сводка на завтра (пусто — выключена)
+        <input type="time" id="set-evening-time" name="evening_time">
+      </label>
+      <label>Выхожу из дома в
+        <input type="time" id="set-out-time" name="default_out_time">
+      </label>
+      <label>Еду домой в
+        <input type="time" id="set-home-time" name="default_home_time">
+      </label>
+      <label>Напомнить о термине за, мин
+        <input type="number" id="set-termin-lead" name="termin_lead_min" min="0" max="120" step="1">
+      </label>
+      <label>Писать об опоздании от, мин
+        <input type="number" id="set-delay-threshold" name="delay_threshold_min" min="1" max="120" step="1">
+      </label>
+    </form>
+  </section>
+
+  <script src="static/app.js"></script>
+</body>
+</html>

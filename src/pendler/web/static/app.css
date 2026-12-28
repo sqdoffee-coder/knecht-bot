@@ -1,0 +1,166 @@
+/* Task 11: цвета только из telegram theme vars (var(--tg-theme-*)).
+   Фолбэки для не-Telegram браузеров выставляет app.js (см. applyTheme),
+   поэтому в CSS нет ни одного literal-цвета. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--tg-theme-secondary-bg-color, transparent);
+  color: var(--tg-theme-text-color, inherit);
+}
+
+.hidden { display: none !important; }
+
+.error-banner {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 10px 14px;
+  background: var(--tg-theme-destructive-text-color, inherit);
+  color: var(--tg-theme-bg-color, inherit);
+  font-size: 14px;
+}
+
+.error-banner.success {
+  background: var(--tg-theme-accent-text-color, inherit);
+}
+
+.screen { padding: 12px 14px 90px; }
+
+.screen-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.screen-header h1 {
+  font-size: 20px;
+  margin: 0;
+  flex: 1;
+}
+
+.header-note {
+  font-size: 13px;
+  color: var(--tg-theme-hint-color, inherit);
+}
+
+.icon-button, .back-button {
+  border: none;
+  background: var(--tg-theme-secondary-bg-color, transparent);
+  color: var(--tg-theme-button-color, inherit);
+  font-size: 18px;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.context-toggle { display: flex; gap: 8px; margin-bottom: 12px; }
+
+.toggle-btn {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  background: var(--tg-theme-secondary-bg-color, transparent);
+  color: var(--tg-theme-text-color, inherit);
+  cursor: pointer;
+}
+
+.toggle-btn.active {
+  background: var(--tg-theme-button-color, transparent);
+  color: var(--tg-theme-button-text-color, inherit);
+}
+
+.weather { display: flex; gap: 10px; margin-bottom: 12px; }
+
+.weather-card {
+  flex: 1;
+  background: var(--tg-theme-bg-color, transparent);
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 14px;
+}
+
+.weather-card .temp { font-size: 20px; font-weight: 600; }
+
+.outfit {
+  background: var(--tg-theme-bg-color, transparent);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  white-space: pre-line;
+}
+
+.main-nav { display: flex; flex-direction: column; gap: 10px; }
+
+.big-button {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  background: var(--tg-theme-button-color, transparent);
+  color: var(--tg-theme-button-text-color, inherit);
+  cursor: pointer;
+}
+
+.big-button.secondary {
+  background: var(--tg-theme-secondary-bg-color, transparent);
+  color: var(--tg-theme-text-color, inherit);
+}
+
+.week-days { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+
+.week-day {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--tg-theme-bg-color, transparent);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.week-day .day-name { width: 34px; font-weight: 600; }
+
+.day-kind {
+  border: none;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  background: var(--tg-theme-secondary-bg-color, transparent);
+  color: var(--tg-theme-text-color, inherit);
+}
+
+.day-kind.office {
+  background: var(--tg-theme-button-color, transparent);
+  color: var(--tg-theme-button-text-color, inherit);
+}
+
+.day-kind.home {
+  background: var(--tg-theme-accent-text-color, transparent);
+  color: var(--tg-theme-button-text-color, inherit);
+}
+
+.settings-form { display: flex; flex-direction: column; gap: 12px; }
+
+.settings-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--tg-theme-hint-color, inherit);
+}
+
+.settings-form input, .settings-form select {
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--tg-theme-bg-color, transparent);
+  color: var(--tg-theme-text-color, inherit);
+  font-size: 15px;
+}
